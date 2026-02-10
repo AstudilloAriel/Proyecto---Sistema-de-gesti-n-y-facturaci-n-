@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú | Trattoria Bella Vita</title>
+
+    <!-- CSS GLOBAL -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <!-- CSS DE LA PÁGINA -->
+    <link rel="stylesheet" href="css/pages/menu.css">
+</head>
+
+<body data-page="menu">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="app-header">
+        <nav class="navbar">
+            <div class="navbar__logo">Trattoria Bella Vita</div>
+
+            <ul class="navbar__menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="menu.html">Menú</a></li>
+                <li><a href="reservas.html">Reservas</a></li>
+                <li><a href="pedidos.html">Pedidos</a></li>
+                <li><a href="carrito.html">Carrito</a></li>
+                <li><a href="facturas.html">Facturación</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="reportes.html">Reportes</a></li>
+                <li><a href="ayuda.html">Ayuda</a></li>
+
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="app-main container">
+
+        <section class="page-header">
+            <h1>Nuestro Menú</h1>
+            <p>Explora nuestra selección de platillos auténticos italianos</p>
+        </section>
+
+        <!-- FILTROS DE CATEGORÍAS -->
+        <section class="menu-filters">
+            <h2 class="section-subtitle">Categorías</h2>
+            <div class="category-buttons">
+                <button class="category-btn active" data-category="todos">Todos</button>
+                <button class="category-btn" data-category="entradas">Entradas</button>
+                <button class="category-btn" data-category="pastas">Pastas</button>
+                <button class="category-btn" data-category="pizzas">Pizzas</button>
+                <button class="category-btn" data-category="carnes">Carnes</button>
+                <button class="category-btn" data-category="postres">Postres</button>
+                <button class="category-btn" data-category="bebidas">Bebidas</button>
+            </div>
+        </section>
+
+        <!-- LISTADO DE PRODUCTOS -->
+        <section class="page-content">
+            <div class="menu-grid" id="menuGrid">
+
+                <!-- ENTRADAS -->
+                <article class="product-card" data-category="entradas">
+                    <div class="product-card__image"><img src="" alt="Bruschetta Classica"></div>
+                    <div class="product-card__content">
+                        <h3 class="product-card__name">Bruschetta Classica</h3>
+                        <p class="product-card__description">Pan tostado con tomate fresco, albahaca y aceite de oliva
+                            extra virgen</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">$8.50</span>
+                            <button class="btn btn-small btn-add-cart">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="entradas">
+                    <div class="product-card__image"><img src="" alt="Carpaccio di Manzo"></div>
+                    <div class="product-card__content">
+                        <h3 class="product-card__name">Carpaccio di Manzo</h3>
+                        <p class="product-card__description">Finas láminas de carne de res con rúcula, parmesano y limón
+                        </p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">$12.00</span>
+                            <button class="btn btn-small btn-add-cart">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="entradas">
+                    <div class="product-card__image"><img src="" alt="Antipasto Misto"></div>
+                    <div class="product-card__content">
+                        <h3 class="product-card__name">Antipasto Misto</h3>
+                        <p class="product-card__description">Selección de embutidos italianos, quesos y aceitunas</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">$15.00</span>
+                            <button class="btn btn-small btn-add-cart">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PASTAS -->
+                <article class="product-card" data-category="pastas">
+                    <div class="product-card__image"><img src="" alt="Spaghetti Carbonara"></div>
+                    <div class="product-card__content">
+                        <h3 class="product-card__name">Spaghetti Carbonara</h3>
+                        <p class="product-card__description">Pasta con salsa cremosa de huevo, queso pecorino y pancetta
+                            crujiente</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">$14.90</span>
+                            <button class="btn btn-small btn-add-cart">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="pastas">
+                    <div class="product-card__image"><img src="" alt="Fettuccine Alfredo"></div>
+                    <div class="product-card__content">
+                        <h3 class="product-card__name">Fettuccine Alfredo</h3>
+                        <p class="product-card__description">Pasta en salsa cremosa de mantequilla, parmesano y crema de
+                            leche</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">$13.50</span>
+                            <button class="btn btn-small btn-add-cart">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="pastas">
+                    <div class="product-card__image"><img src="" alt="Lasagna Bolognese"></div>
+                    <div class="product-card__content">
+                        <h3 class="product-card__name">Lasagna Bolognese</h3>
+                        <p class="product-card__description">Capas de pasta con ragú de carne, bechamel y queso
+                            gratinado</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">$16.00</span>
+                            <button class="btn btn-small btn-add-cart">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="pastas">
+                    <div class="product-card__image"><img src="" alt="Ravioli ai Funghi"></div>
+                    <div class="product-card__content">
+                        <h3 class="product-card__name">Ravioli ai Funghi</h3>
+                        <p class="product-card__description">Ravioles rellenos de hongos en salsa de mantequilla y
+                            salvia</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">$15.50</span>
+                            <button class="btn btn-small btn-add-cart">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PIZZAS -->
+                <article class="product-card" data-category="pizzas">
+                    <div class="product-card__image"><img src="" alt="Pizza Margherita"></div>
+                    <div class="product-card__content">
+                        <h3 class="product-card__name">Pizza Margherita</h3>
+                        <p class="product-card__description">Salsa de tomate, mozzarella fresca, albahaca y aceite de
+                            oliva</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">$12.50</span>
+                            <button class="btn btn-small btn-add-cart">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="pizzas">
+                    <div class="product-card__image"><img src="" alt="Pizza Quattro Formaggi"></div>
+                    <div class="product-card__content">
+                        <h3 class="product-card__name">Pizza Quattro Formaggi</h3>
+                        <p class="product-card__description">Cuatro quesos: mozzarella, gorgonzola, parmesano y fontina
+                        </p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">$15.00</span>
+                            <button class="btn btn-small btn-add-cart">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="pizzas">
+                    <div class="product-card__image"><img src="" alt="Pizza Diavola"></div>
+                    <div class="product-card__content">
+                        <h3 class="product-card__name">Pizza Diavola</h3>
+                        <p class="product-card__description">Salami picante, mozzarella, salsa de tomate y aceite de
+                            chile</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">$14.50</span>
+                            <button class="btn btn-small btn-add-cart">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- CARNES -->
+                <article class="product-card" data-category="carnes">
+                    <div class="product-card__image"><img src="" alt="Osso Buco"></div>
+                    <div class="product-card__content">
+                        <h3 class="product-card__name">Osso Buco</h3>
+                        <p class="product-card__description">Jarrete de ternera braseado lentamente con vegetales y vino
+                            blanco</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">$22.00</span>
+                            <button class="btn btn-small btn-add-cart">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="carnes">
+                    <div class="product-card__image"><img src="" alt="Bistecca alla Fiorentina"></div>
+                    <div class="product-card__content">
+                        <h3 class="product-card__name">Bistecca alla Fiorentina</h3>
+                        <p class="product-card__description">T-bone de res de 500g a la parrilla con hierbas aromáticas
+                        </p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">$28.00</span>
+                            <button class="btn btn-small btn-add-cart">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="carnes">
+                    <div class="product-card__image"><img src="" alt="Pollo alla Parmigiana"></div>
+                    <div class="product-card__content">
+                        <h3 class="product-card__name">Pollo alla Parmigiana</h3>
+                        <p class="product-card__description">Pechuga de pollo empanizada con salsa de tomate y queso</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">$16.50</span>
+                            <button class="btn btn-small btn-add-cart">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- POSTRES -->
+                <article class="product-card" data-category="postres">
+                    <div class="product-card__image"><img src="" alt="Tiramisú"></div>
+                    <div class="product-card__content">
+                        <h3 class="product-card__name">Tiramisú</h3>
+                        <p class="product-card__description">Postre tradicional con café, mascarpone, cacao y bizcochos
+                        </p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">$7.50</span>
+                            <button class="btn btn-small btn-add-cart">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="postres">
+                    <div class="product-card__image"><img src="" alt="Panna Cotta"></div>
+                    <div class="product-card__content">
+                        <h3 class="product-card__name">Panna Cotta</h3>
+                        <p class="product-card__description">Crema dulce italiana con salsa de frutos rojos</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">$6.50</span>
+                            <button class="btn btn-small btn-add-cart">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="postres">
+                    <div class="product-card__image"><img src="" alt="Cannoli Siciliani"></div>
+                    <div class="product-card__content">
+                        <h3 class="product-card__name">Cannoli Siciliani</h3>
+                        <p class="product-card__description">Masa crujiente rellena de ricotta dulce con chips de
+                            chocolate</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">$8.00</span>
+                            <button class="btn btn-small btn-add-cart">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- BEBIDAS -->
+                <article class="product-card" data-category="bebidas">
+                    <div class="product-card__image"><img src="" alt="Vino Chianti"></div>
+                    <div class="product-card__content">
+                        <h3 class="product-card__name">Vino Chianti</h3>
+                        <p class="product-card__description">Vino tinto italiano de la Toscana - Botella 750ml</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">$18.00</span>
+                            <button class="btn btn-small btn-add-cart">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="bebidas">
+                    <div class="product-card__image"><img src="" alt="Acqua Minerale"></div>
+                    <div class="product-card__content">
+                        <h3 class="product-card__name">Acqua Minerale</h3>
+                        <p class="product-card__description">Agua mineral natural gasificada - 500ml</p>
+                        <div class="product-card__footer">
+                            <span class="product-card__price">$2.50</span>
+                            <button class="btn btn-small btn-add-cart">Agregar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Mensaje si no hay productos -->
+                <div class="empty-state" id="emptyMenu">
+                    <p>No hay productos disponibles en esta categoría</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <div class="footer-content">
+            <p>© 2026 Trattoria Bella Vita</p>
+            <p>Restaurante italiano</p>
+        </div>
+    </footer>
+
+    <!-- JS GLOBAL -->
+    <script src="js/config.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/validators.js"></script>
+
+    <!-- JS DE LA PÁGINA -->
+    <script src="js/menu.js"></script>
+
+</body>
+
+</html>

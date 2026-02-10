@@ -1,0 +1,104 @@
+/* ============================================
+   PÁGINA DE FACTURACIÓN
+   ============================================ */
+
+/* Formulario de facturación */
+.billing-form-container {
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-2xl);
+}
+
+.billing-form {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Listado de facturas */
+.invoices-list-container {
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-xl);
+}
+
+/* Filtros de facturas */
+.invoices-filters {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    flex-wrap: wrap;
+}
+
+.invoices-filters input[type="date"] {
+    flex: 1;
+    min-width: 150px;
+}
+
+/* Tabla de facturas */
+.invoices-table {
+    width: 100%;
+    margin-top: var(--spacing-lg);
+}
+
+.invoices-table th,
+.invoices-table td {
+    text-align: left;
+}
+
+.invoices-table th:last-child,
+.invoices-table td:last-child {
+    text-align: center;
+}
+
+/* Totales en facturas */
+.invoice-totals {
+    background-color: var(--color-bg-tertiary);
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius-md);
+    margin-top: var(--spacing-lg);
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-sm) 0;
+}
+
+.total-row.grand-total {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-gold-primary);
+    border-top: 2px solid var(--color-border);
+    padding-top: var(--spacing-md);
+    margin-top: var(--spacing-sm);
+}
+
+/* Estado vacío */
+#emptyInvoices {
+    display: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .invoices-filters {
+        flex-direction: column;
+    }
+
+    .invoices-filters input[type="date"] {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .invoices-table {
+        font-size: var(--font-size-sm);
+    }
+
+    .invoices-table th,
+    .invoices-table td {
+        padding: var(--spacing-sm);
+    }
+}

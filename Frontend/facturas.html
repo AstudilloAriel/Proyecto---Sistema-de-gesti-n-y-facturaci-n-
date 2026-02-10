@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facturación | Trattoria Bella Vita</title>
+
+    <!-- CSS GLOBAL -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <!-- CSS DE LA PÁGINA -->
+    <link rel="stylesheet" href="css/pages/facturas.css">
+</head>
+
+<body data-page="facturas">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="app-header">
+        <nav class="navbar">
+            <div class="navbar__logo">Trattoria Bella Vita</div>
+
+            <ul class="navbar__menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="menu.html">Menú</a></li>
+                <li><a href="reservas.html">Reservas</a></li>
+                <li><a href="pedidos.html">Pedidos</a></li>
+                <li><a href="carrito.html">Carrito</a></li>
+                <li><a href="facturas.html">Facturación</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="reportes.html">Reportes</a></li>
+                <li><a href="ayuda.html">Ayuda</a></li>
+
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="app-main container">
+
+        <section class="page-header">
+            <h1>Facturación</h1>
+            <p>Genera y gestiona las facturas del restaurante</p>
+        </section>
+
+        <section class="page-content">
+
+            <!-- FORMULARIO DE DATOS DE FACTURACIÓN -->
+            <div class="billing-form-container">
+                <h2 class="section-subtitle">Datos del Cliente</h2>
+
+                <form class="billing-form" id="billingForm">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="customerType">Tipo de Cliente</label>
+                            <select id="customerType" name="customerType" required>
+                                <option value="consumidor">Consumidor Final</option>
+                                <option value="cedula">Cédula</option>
+                                <option value="ruc">RUC</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customerIdentification">Identificación</label>
+                            <input type="text" id="customerIdentification" name="customerIdentification" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerNameBilling">Nombre / Razón Social</label>
+                        <input type="text" id="customerNameBilling" name="customerNameBilling" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerAddress">Dirección</label>
+                        <input type="text" id="customerAddress" name="customerAddress">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="customerPhoneBilling">Teléfono</label>
+                            <input type="tel" id="customerPhoneBilling" name="customerPhoneBilling">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customerEmailBilling">Correo Electrónico</label>
+                            <input type="email" id="customerEmailBilling" name="customerEmailBilling">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderReference">Referencia del Pedido</label>
+                        <input type="text" id="orderReference" name="orderReference" placeholder="Número de pedido">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Generar Factura</button>
+                        <button type="reset" class="btn btn-secondary">Limpiar</button>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- LISTADO DE FACTURAS -->
+            <div class="invoices-list-container">
+                <h2 class="section-subtitle">Facturas Emitidas</h2>
+
+                <!-- Filtros -->
+                <div class="invoices-filters">
+                    <input type="date" id="filterDateFrom" placeholder="Desde">
+                    <input type="date" id="filterDateTo" placeholder="Hasta">
+                    <button class="btn btn-small" id="btnFilterInvoices">Filtrar</button>
+                </div>
+
+                <!-- Tabla de facturas -->
+                <table class="invoices-table">
+                    <thead>
+                        <tr>
+                            <th>N° Factura</th>
+                            <th>Fecha</th>
+                            <th>Cliente</th>
+                            <th>Identificación</th>
+                            <th>Total</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoicesTableBody">
+                        <tr>
+                            <td colspan="6" class="text-center">No hay facturas registradas</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mensaje si no hay facturas -->
+                <div class="empty-state" id="emptyInvoices">
+                    <p>No hay facturas emitidas</p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <div class="footer-content">
+            <p>© 2026 Trattoria Bella Vita</p>
+            <p>Restaurante italiano</p>
+        </div>
+    </footer>
+
+    <!-- JS GLOBAL -->
+    <script src="js/config.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/validators.js"></script>
+
+    <!-- JS DE LA PÁGINA -->
+    <script src="js/facturas.js"></script>
+
+</body>
+
+</html>

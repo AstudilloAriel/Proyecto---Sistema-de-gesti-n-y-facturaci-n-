@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos | Trattoria Bella Vita</title>
+
+    <!-- CSS GLOBAL -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <!-- CSS DE LA PÁGINA -->
+    <link rel="stylesheet" href="css/pages/productos.css">
+</head>
+
+<body data-page="productos">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="app-header">
+        <nav class="navbar">
+            <div class="navbar__logo">Trattoria Bella Vita</div>
+
+            <ul class="navbar__menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="menu.html">Menú</a></li>
+                <li><a href="reservas.html">Reservas</a></li>
+                <li><a href="pedidos.html">Pedidos</a></li>
+                <li><a href="carrito.html">Carrito</a></li>
+                <li><a href="facturas.html">Facturación</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="reportes.html">Reportes</a></li>
+                <li><a href="ayuda.html">Ayuda</a></li>
+
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="app-main container">
+
+        <section class="page-header">
+            <h1>Gestión de Productos</h1>
+            <p>Administra el inventario y catálogo del restaurante</p>
+        </section>
+
+        <section class="page-content">
+
+            <!-- FORMULARIO CRUD DE PRODUCTOS -->
+            <div class="product-form-container">
+                <h2 class="section-subtitle">Agregar / Editar Producto</h2>
+
+                <form class="product-form" id="productForm">
+
+                    <input type="hidden" id="productId" name="productId">
+
+                    <div class="form-group">
+                        <label for="productName">Nombre del Producto</label>
+                        <input type="text" id="productName" name="productName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productDescription">Descripción</label>
+                        <textarea id="productDescription" name="productDescription" rows="3" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productCategory">Categoría</label>
+                            <select id="productCategory" name="productCategory" required>
+                                <option value="">Seleccionar...</option>
+                                <option value="entradas">Entradas</option>
+                                <option value="pastas">Pastas</option>
+                                <option value="pizzas">Pizzas</option>
+                                <option value="carnes">Carnes</option>
+                                <option value="postres">Postres</option>
+                                <option value="bebidas">Bebidas</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productPrice">Precio ($)</label>
+                            <input type="number" id="productPrice" name="productPrice" step="0.01" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productStock">Stock Disponible</label>
+                            <input type="number" id="productStock" name="productStock" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productStatus">Estado</label>
+                            <select id="productStatus" name="productStatus" required>
+                                <option value="disponible">Disponible</option>
+                                <option value="agotado">Agotado</option>
+                                <option value="inactivo">Inactivo</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productImage">URL de Imagen</label>
+                        <input type="url" id="productImage" name="productImage" placeholder="https://...">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="btnSaveProduct">Guardar Producto</button>
+                        <button type="reset" class="btn btn-secondary" id="btnCancelEdit">Cancelar</button>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- TABLA DE PRODUCTOS -->
+            <div class="products-table-container">
+                <h2 class="section-subtitle">Lista de Productos</h2>
+
+                <!-- Buscador -->
+                <div class="products-search">
+                    <input type="text" id="searchProduct" placeholder="Buscar producto...">
+                    <select id="filterCategory">
+                        <option value="">Todas las categorías</option>
+                        <option value="entradas">Entradas</option>
+                        <option value="pastas">Pastas</option>
+                        <option value="pizzas">Pizzas</option>
+                        <option value="carnes">Carnes</option>
+                        <option value="postres">Postres</option>
+                        <option value="bebidas">Bebidas</option>
+                    </select>
+                </div>
+
+                <!-- Tabla -->
+                <table class="products-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                        <tr>
+                            <td colspan="7" class="text-center">No hay productos registrados</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <div class="footer-content">
+            <p>© 2026 Trattoria Bella Vita</p>
+            <p>Restaurante italiano</p>
+        </div>
+    </footer>
+
+    <!-- JS GLOBAL -->
+    <script src="js/config.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/validators.js"></script>
+
+    <!-- JS DE LA PÁGINA -->
+    <script src="js/productos.js"></script>
+
+</body>
+
+</html>

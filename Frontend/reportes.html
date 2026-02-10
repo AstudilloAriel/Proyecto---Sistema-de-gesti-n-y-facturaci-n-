@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes | Trattoria Bella Vita</title>
+
+    <!-- CSS GLOBAL -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <!-- CSS DE LA PÁGINA -->
+    <link rel="stylesheet" href="css/pages/reportes.css">
+</head>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes | Trattoria Bella Vita</title>
+
+    <!-- CSS GLOBAL -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <!-- CSS DE LA PÁGINA -->
+    <link rel="stylesheet" href="css/pages/reportes.css">
+
+    <!-- CSS PARA IMPRESIÓN -->
+    <link rel="stylesheet" href="css/print.css">
+</head>
+
+<body data-page="reportes">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="app-header">
+        <nav class="navbar">
+            <div class="navbar__logo">Trattoria Bella Vita</div>
+
+            <ul class="navbar__menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="menu.html">Menú</a></li>
+                <li><a href="reservas.html">Reservas</a></li>
+                <li><a href="pedidos.html">Pedidos</a></li>
+                <li><a href="carrito.html">Carrito</a></li>
+                <li><a href="facturas.html">Facturación</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="reportes.html">Reportes</a></li>
+                <li><a href="ayuda.html">Ayuda</a></li>
+
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="app-main container">
+
+        <section class="page-header">
+            <h1>Reportes y Estadísticas</h1>
+            <p>Análisis de ventas, productos y operaciones del restaurante</p>
+        </section>
+
+        <section class="page-content">
+
+            <!-- FILTROS DE FECHA -->
+            <div class="reports-filters">
+                <h2 class="section-subtitle">Período de Análisis</h2>
+
+                <div class="filter-controls">
+                    <div class="form-group">
+                        <label for="reportDateFrom">Desde</label>
+                        <input type="date" id="reportDateFrom">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reportDateTo">Hasta</label>
+                        <input type="date" id="reportDateTo">
+                    </div>
+
+                    <div class="form-group">
+                        <button class="btn btn-primary" id="btnGenerateReport">Generar Reporte</button>
+                    </div>
+                </div>
+
+                <div class="quick-filters">
+                    <button class="quick-filter-btn" data-period="hoy">Hoy</button>
+                    <button class="quick-filter-btn" data-period="semana">Esta Semana</button>
+                    <button class="quick-filter-btn" data-period="mes">Este Mes</button>
+                    <button class="quick-filter-btn" data-period="año">Este Año</button>
+                </div>
+            </div>
+
+            <!-- TARJETAS DE MÉTRICAS -->
+            <div class="metrics-grid">
+
+                <div class="metric-card">
+                    <div class="metric-icon">💰</div>
+                    <div class="metric-content">
+                        <h3 class="metric-title">Ventas Totales</h3>
+                        <p class="metric-value" id="metricTotalSales">$0.00</p>
+                        <span class="metric-change positive">+0%</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon">🛒</div>
+                    <div class="metric-content">
+                        <h3 class="metric-title">Pedidos</h3>
+                        <p class="metric-value" id="metricTotalOrders">0</p>
+                        <span class="metric-change positive">+0%</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon">📦</div>
+                    <div class="metric-content">
+                        <h3 class="metric-title">Productos Vendidos</h3>
+                        <p class="metric-value" id="metricProductsSold">0</p>
+                        <span class="metric-change neutral">0%</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon">💵</div>
+                    <div class="metric-content">
+                        <h3 class="metric-title">Ticket Promedio</h3>
+                        <p class="metric-value" id="metricAverageTicket">$0.00</p>
+                        <span class="metric-change negative">-0%</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- GRÁFICAS Y TABLAS -->
+            <div class="reports-section">
+
+                <!-- Top Productos Más Vendidos -->
+                <div class="report-card">
+                    <h2 class="section-subtitle">Productos Más Vendidos</h2>
+                    <div class="chart-container" id="topProductsChart">
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Producto</th>
+                                    <th>Categoría</th>
+                                    <th>Cantidad</th>
+                                    <th>Ingresos</th>
+                                </tr>
+                            </thead>
+                            <tbody id="topProductsBody">
+                                <tr>
+                                    <td colspan="5" class="text-center">No hay datos disponibles</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Ventas por Categoría -->
+                <div class="report-card">
+                    <h2 class="section-subtitle">Ventas por Categoría</h2>
+                    <div class="chart-container" id="categorySalesChart">
+                        <div class="category-list">
+                            <!-- Se cargará dinámicamente con JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumen de Facturas -->
+                <div class="report-card">
+                    <h2 class="section-subtitle">Resumen de Facturación</h2>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <span class="summary-label">Facturas Emitidas:</span>
+                            <span class="summary-value" id="summaryInvoices">0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Ingresos con IVA:</span>
+                            <span class="summary-value" id="summaryWithTax">$0.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">IVA Recaudado:</span>
+                            <span class="summary-value" id="summaryTaxCollected">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ACCIONES DE EXPORTACIÓN -->
+            <div class="export-section">
+                <h2 class="section-subtitle">Exportar Reportes</h2>
+                <div class="export-buttons">
+                    <button class="btn btn-outline" id="btnExportPDF">Exportar a PDF</button>
+                    <button class="btn btn-outline" id="btnExportExcel">Exportar a Excel</button>
+                    <button class="btn btn-outline" id="btnPrintReport">Imprimir</button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <div class="footer-content">
+            <p>© 2026 Trattoria Bella Vita</p>
+            <p>Restaurante italiano</p>
+        </div>
+    </footer>
+
+    <!-- JS GLOBAL -->
+    <script src="js/config.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/validators.js"></script>
+
+    <!-- JS DE LA PÁGINA -->
+    <script src="js/reportes.js"></script>
+
+</body>
+
+</html>

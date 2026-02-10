@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayuda | Trattoria Bella Vita</title>
+
+    <!-- CSS GLOBAL -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <!-- CSS DE LA PÁGINA -->
+    <link rel="stylesheet" href="css/pages/ayuda.css">
+</head>
+
+<body data-page="ayuda">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="app-header">
+        <nav class="navbar">
+            <div class="navbar__logo">Trattoria Bella Vita</div>
+
+            <ul class="navbar__menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="menu.html">Menú</a></li>
+                <li><a href="reservas.html">Reservas</a></li>
+                <li><a href="pedidos.html">Pedidos</a></li>
+                <li><a href="carrito.html">Carrito</a></li>
+                <li><a href="facturas.html">Facturación</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="reportes.html">Reportes</a></li>
+                <li><a href="ayuda.html">Ayuda</a></li>
+
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="app-main container">
+
+        <section class="page-header">
+            <h1>Centro de Ayuda</h1>
+            <p>Encuentra respuestas a tus preguntas y aprende a usar el sistema</p>
+        </section>
+
+        <section class="page-content">
+
+            <!-- PREGUNTAS FRECUENTES -->
+            <div class="faq-section">
+                <h2 class="section-subtitle">Preguntas Frecuentes</h2>
+
+                <div class="faq-list">
+
+                    <details class="faq-item">
+                        <summary class="faq-question">¿Cómo realizar un pedido?</summary>
+                        <div class="faq-answer">
+                            <p>Para realizar un pedido, dirígete a la sección "Menú", selecciona los productos que
+                                deseas y agrégalos al carrito. Luego ve a "Carrito" para revisar tu pedido y confirmar
+                                la compra.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-question">¿Cómo hacer una reserva?</summary>
+                        <div class="faq-answer">
+                            <p>Accede a la sección "Reservas", completa el formulario con tus datos, fecha, hora y
+                                número de personas. El sistema confirmará tu reserva automáticamente.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-question">¿Cómo generar una factura?</summary>
+                        <div class="faq-answer">
+                            <p>En la sección "Facturación", ingresa los datos del cliente y la referencia del pedido. El
+                                sistema generará automáticamente la factura con el formato correcto.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-question">¿Cómo gestionar productos?</summary>
+                        <div class="faq-answer">
+                            <p>Los administradores pueden agregar, editar o eliminar productos desde la sección
+                                "Productos". Completa el formulario con la información del producto y guarda los
+                                cambios.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-question">¿Cómo ver reportes de ventas?</summary>
+                        <div class="faq-answer">
+                            <p>La sección "Reportes" te permite visualizar estadísticas de ventas, productos más
+                                vendidos y métricas generales. Puedes filtrar por fecha y exportar los datos.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-question">¿Qué métodos de pago aceptan?</summary>
+                        <div class="faq-answer">
+                            <p>Aceptamos efectivo, tarjetas de crédito/débito y transferencias bancarias. Para pagos con
+                                tarjeta, se aplicará el IVA correspondiente en la factura.</p>
+                        </div>
+                    </details>
+
+                </div>
+            </div>
+
+            <!-- INFORMACIÓN DE CONTACTO -->
+            <div class="contact-section">
+                <h2 class="section-subtitle">Contacto y Soporte</h2>
+
+                <div class="contact-grid">
+
+                    <div class="contact-card">
+                        <div class="contact-icon">📞</div>
+                        <h3 class="contact-title">Teléfono</h3>
+                        <p class="contact-info">+593 96 074 7453</p>
+                        <p class="contact-schedule">Lun - Sab: 09:00 AM - 10:00 PM</p>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon">✉️</div>
+                        <h3 class="contact-title">Email</h3>
+                        <p class="contact-info">info@trattoriabellavita.com</p>
+                        <p class="contact-schedule">Respuesta en 24-48 horas</p>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon">📍</div>
+                        <h3 class="contact-title">Dirección</h3>
+                        <p class="contact-info">Av. Daniel Leon Borja y Brazil </p>
+                        <p class="contact-schedule">Riobamba, Ecuador</p>
+                    </div>
+
+
+                </div>
+            </div>
+
+
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <div class="footer-content">
+            <p>© 2026 Trattoria Bella Vita</p>
+            <p>Restaurante italiano </p>
+        </div>
+    </footer>
+
+    <!-- JS GLOBAL -->
+    <script src="js/config.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/validators.js"></script>
+
+    <!-- JS DE LA PÁGINA -->
+    <script src="js/ayuda.js"></script>
+
+</body>
+
+</html>

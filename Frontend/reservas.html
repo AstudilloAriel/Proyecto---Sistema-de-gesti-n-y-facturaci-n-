@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas | Trattoria Bella Vita</title>
+
+    <!-- CSS GLOBAL -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <!-- CSS DE LA PÁGINA -->
+    <link rel="stylesheet" href="css/pages/reservas.css">
+</head>
+
+<body data-page="reservas">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="app-header">
+        <nav class="navbar">
+            <div class="navbar__logo">Trattoria Bella Vita</div>
+
+            <ul class="navbar__menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="menu.html">Menú</a></li>
+                <li><a href="reservas.html">Reservas</a></li>
+                <li><a href="pedidos.html">Pedidos</a></li>
+                <li><a href="carrito.html">Carrito</a></li>
+                <li><a href="facturas.html">Facturación</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="reportes.html">Reportes</a></li>
+                <li><a href="ayuda.html">Ayuda</a></li>
+
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="app-main container">
+
+        <section class="page-header">
+            <h1>Reservar Mesa</h1>
+            <p>Asegura tu lugar en nuestro restaurante</p>
+        </section>
+
+        <section class="page-content">
+
+            <!-- FORMULARIO DE RESERVA -->
+            <div class="reservation-form-container">
+                <h2 class="section-subtitle">Nueva Reserva</h2>
+
+                <form class="reservation-form" id="reservationForm">
+
+                    <div class="form-group">
+                        <label for="customerName">Nombre completo</label>
+                        <input type="text" id="customerName" name="customerName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerPhone">Teléfono</label>
+                        <input type="tel" id="customerPhone" name="customerPhone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerEmail">Correo electrónico</label>
+                        <input type="email" id="customerEmail" name="customerEmail">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reservationDate">Fecha</label>
+                            <input type="date" id="reservationDate" name="reservationDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reservationTime">Hora</label>
+                            <input type="time" id="reservationTime" name="reservationTime" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="numberOfPeople">Número de personas</label>
+                            <input type="number" id="numberOfPeople" name="numberOfPeople" min="1" max="20" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tablePreference">Preferencia de mesa</label>
+                            <select id="tablePreference" name="tablePreference">
+                                <option value="">Sin preferencia</option>
+                                <option value="ventana">Junto a ventana</option>
+                                <option value="terraza">Terraza</option>
+                                <option value="interior">Interior</option>
+                                <option value="privado">Salón privado</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="specialRequests">Solicitudes especiales</label>
+                        <textarea id="specialRequests" name="specialRequests" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Confirmar Reserva</button>
+                        <button type="reset" class="btn btn-secondary">Limpiar</button>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- LISTADO DE RESERVAS -->
+            <div class="reservations-list-container">
+                <h2 class="section-subtitle">Reservas Actuales</h2>
+
+                <div class="reservations-list" id="reservationsList">
+                    <!-- Las reservas se cargarán dinámicamente con JS -->
+                </div>
+
+                <!-- Mensaje si no hay reservas -->
+                <div class="empty-state" id="emptyReservations">
+                    <p>No hay reservas registradas</p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <div class="footer-content">
+            <p>© 2026 Trattoria Bella Vita</p>
+            <p>Restaurante italiano</p>
+        </div>
+    </footer>
+
+    <!-- JS GLOBAL -->
+    <script src="js/config.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/validators.js"></script>
+
+    <!-- JS DE LA PÁGINA -->
+    <script src="js/reservas.js"></script>
+
+</body>
+
+</html>

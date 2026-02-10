@@ -1,0 +1,96 @@
+/* ============================================
+   PÁGINA DE PRODUCTOS (CRUD)
+   ============================================ */
+
+/* Formulario de productos */
+.product-form-container {
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-2xl);
+}
+
+.product-form {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Tabla de productos */
+.products-table-container {
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-xl);
+}
+
+/* Buscador de productos */
+.products-search {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    flex-wrap: wrap;
+}
+
+.products-search input[type="text"] {
+    flex: 2;
+    min-width: 200px;
+}
+
+.products-search select {
+    flex: 1;
+    min-width: 150px;
+}
+
+/* Tabla */
+.products-table {
+    width: 100%;
+    margin-top: var(--spacing-lg);
+}
+
+.products-table th:first-child {
+    width: 60px;
+}
+
+.products-table th:nth-child(4),
+.products-table th:nth-child(5) {
+    text-align: center;
+}
+
+.products-table td:nth-child(4),
+.products-table td:nth-child(5) {
+    text-align: center;
+    font-weight: var(--font-weight-semibold);
+}
+
+.products-table td:nth-child(4) {
+    color: var(--color-gold-primary);
+}
+
+/* Botones de acción en tabla */
+.products-table .btn-small {
+    margin: 0 var(--spacing-xs);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .products-search {
+        flex-direction: column;
+    }
+
+    .products-search input,
+    .products-search select {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .products-table {
+        font-size: var(--font-size-sm);
+    }
+
+    .products-table th,
+    .products-table td {
+        padding: var(--spacing-sm);
+    }
+}

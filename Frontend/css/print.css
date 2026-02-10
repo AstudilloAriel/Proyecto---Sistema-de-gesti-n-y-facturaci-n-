@@ -1,0 +1,115 @@
+/* ============================================
+   ESTILOS PARA IMPRESIÓN
+   ============================================ */
+
+@media print {
+
+    /* Ocultar elementos innecesarios */
+    .app-header,
+    .app-footer,
+    .export-section,
+    .reports-filters,
+    button,
+    .btn {
+        display: none !important;
+    }
+
+    /* Ajustar página */
+    body {
+        background: white;
+        color: black;
+    }
+
+    .app-main {
+        padding: 0;
+        margin: 0;
+    }
+
+    .container {
+        max-width: 100%;
+        padding: 20px;
+    }
+
+    /* Títulos en negro */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .section-subtitle,
+    .page-header h1 {
+        color: #000 !important;
+    }
+
+    .page-header p {
+        color: #333 !important;
+    }
+
+    /* Cards de métricas */
+    .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        page-break-inside: avoid;
+    }
+
+    .metric-card {
+        border: 2px solid #d4af37;
+        background: white;
+        page-break-inside: avoid;
+    }
+
+    .metric-value {
+        color: #d4af37 !important;
+    }
+
+    /* Reportes */
+    .report-card {
+        border: 1px solid #333;
+        background: white;
+        page-break-inside: avoid;
+        margin-bottom: 20px;
+    }
+
+    /* Tablas */
+    table {
+        border: 1px solid #333;
+        background: white;
+    }
+
+    th {
+        background: #d4af37 !important;
+        color: #000 !important;
+        border: 1px solid #333;
+    }
+
+    td {
+        color: #000 !important;
+        border: 1px solid #333;
+    }
+
+    /* Categorías */
+    .category-item {
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .category-name {
+        color: #000 !important;
+    }
+
+    .category-value {
+        color: #d4af37 !important;
+    }
+
+    /* Saltos de página */
+    .page-break {
+        page-break-after: always;
+    }
+
+    /* Ocultar elementos vacíos */
+    .empty-state {
+        display: none;
+    }
+}
